@@ -22,10 +22,10 @@ class MyServer(BaseHTTPRequestHandler):
             self.send_html("html_files/home.html")
         elif path == "/contacts":
             self.send_html("html_files/contacts.html")
-        elif path == "/catalog" or path == "/products":
+        elif path == "/catalog":
             self.send_html("html_files/catalog.html")
         elif path == "/categories":
-            self.send_html("html_files/catalog.html")  # Категории тоже ведут на каталог
+            self.send_html("html_files/categories.html")
         else:
             self.send_html("html_files/404.html", 404)
 

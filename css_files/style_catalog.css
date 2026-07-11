@@ -71,6 +71,7 @@
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
+    position: relative;
 }
 
 .sidebar .user-block .user-info {
@@ -103,12 +104,17 @@
     color: #adb5bd;
 }
 
-/* ----- Подменю пользователя ----- */
+/* ----- Подменю пользователя (открывается вверх) ----- */
 .sidebar .sub-menu {
     background-color: #2b3036;
     border-radius: 8px;
-    margin: 0 10px 10px;
+    margin: 0 10px;
     padding: 6px 0;
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    width: auto;
 }
 
 .sidebar .sub-menu a {
