@@ -1,0 +1,63 @@
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse
+
+# Настройки сервера
+hostName = "localhost"
+serverPort = 8080
+
+
+class MyServer(BaseHTTPRequestHandler):
+
+    def do_GET(self):
+        parsed_path = urlparse(self.path)
+        path = parsed_path.path
+
+        if path == "/" or path == "/index":
+            self.send_html("html_files/home.html")
+        elif path == "/contacts":
+            self.send_html("html_files/contacts.html")
+        elif path == "/products" or path == "/catalog":
+            self.send_html("html_files/catalog.html")
+        elif path == "/categories":
+            self.send_html("html_files/categories.html")
+        else:
+            self.send_html("html_files/404.html", 404)
+
+    def send_html(self, filename, status_code=200):
+        try:
+            with open(filename, "r", encoding="utf-8") as file:
+                content = file.read()
+
+            self.send_response(status_code)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write(content.encode("utf-8"))
+
+        except FileNotFoundError:
+            self.send_response(404)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write("<h1>404 - Страница не найдена</h1>".encode("utf-8"))
+
+    def do_POST(self):
+        content_length = int(self.headers.get('Content-Length', 0))
+        body = self.rfile.read(content_length)
+        print("Получены данные из формы:", body.decode('utf-8'))
+
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+        self.wfile.write("<h1>Спасибо! Форма отправлена.</h1>".encode("utf-8"))
+
+
+if __name__ == "__main__":
+    webServer = HTTPServer((hostName, serverPort), MyServer)
+    print(f"Сервер запущен: http://{hostName}:{serverPort}")
+
+    try:
+        webServer.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+    webServer.server_close()
+    print("Сервер остановлен.")
