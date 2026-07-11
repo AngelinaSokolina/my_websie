@@ -12,7 +12,7 @@ class MyServer(BaseHTTPRequestHandler):
         parsed_path = urlparse(self.path)
         path = parsed_path.path
 
-        # Обработка статических файлов (CSS, JS, картинки)
+        # Обработка статических файлов (CSS)
         if path.startswith("/css_files/"):
             self.send_static(path)
             return
@@ -22,10 +22,10 @@ class MyServer(BaseHTTPRequestHandler):
             self.send_html("html_files/home.html")
         elif path == "/contacts":
             self.send_html("html_files/contacts.html")
-        elif path == "/products" or path == "/catalog":
+        elif path == "/catalog" or path == "/products":
             self.send_html("html_files/catalog.html")
         elif path == "/categories":
-            self.send_html("html_files/categories.html")
+            self.send_html("html_files/catalog.html")  # Категории тоже ведут на каталог
         else:
             self.send_html("html_files/404.html", 404)
 
@@ -53,10 +53,6 @@ class MyServer(BaseHTTPRequestHandler):
 
             if path.endswith(".css"):
                 content_type = "text/css"
-            elif path.endswith(".js"):
-                content_type = "application/javascript"
-            elif path.endswith((".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg", ".webp")):
-                content_type = "image/" + path.split(".")[-1]
             else:
                 content_type = "application/octet-stream"
 
